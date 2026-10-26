@@ -15,4 +15,4 @@ rede corporativa (Fortinet, Zscaler, Palo Alto etc.), que bloqueavam os *.gfvdat
 
 Deploy: automático no push para `main` (`.github/workflows/deploy.yml` → `wrangler deploy` do Worker
 de estáticos `site-raiz`, secret `CLOUDFLARE_API_TOKEN` → https://gfvdata.com/). À mão:
-`npx --yes wrangler@4.150.0 deploy`. Depois, conferir no ar com o agente `site-checker`.
+`npx --yes wrangler@4.150.0 deploy`. Depois, conferir no ar com o script `~/.claude/bin/site-check.sh`.
