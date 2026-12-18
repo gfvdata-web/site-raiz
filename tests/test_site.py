@@ -90,7 +90,7 @@ class TestPaginas(unittest.TestCase):
         for p in PAGINAS:
             for t, a in ler(p).tags:
                 alvo = a.get("href") or a.get("src")
-                if not alvo or re.match(r"^(https?:|mailto:|#)", alvo):
+                if not alvo or re.match(r"^(https?:|//gc\.zgo\.at/|mailto:|#)", alvo):
                     continue
                 arq = DOCS / alvo.lstrip("/").split("#")[0]
                 if arq.is_dir() or alvo.endswith("/"):
@@ -98,9 +98,11 @@ class TestPaginas(unittest.TestCase):
                 self.assertTrue(arq.exists(), f"{p.name}: {alvo}")
 
     def test_sem_script_executavel_nem_recurso_externo(self):
-        # A CSP (docs/_headers) só permite CSS e imagens locais.
+        # A CSP (docs/_headers) só permite CSS e imagens locais; exceção: GoatCounter (js/goatcounter.js + gc.zgo.at).
         for p in PAGINAS:
             for t, a in ler(p).tags:
+                if t == "script" and a.get("src") in ("/js/goatcounter.js", "//gc.zgo.at/count.js"):
+                    continue
                 if t == "script":
                     self.assertEqual(a.get("type"), "application/ld+json", f"{p.name}: <script> executável")
                 if t in ("link", "img", "script") and (a.get("src") or (a.get("href") if t == "link" else None)):
